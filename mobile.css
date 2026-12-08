@@ -681,3 +681,684 @@
     align-items: start;
   }
 }
+
+/* ==========================================================================
+   REDISENO MOVIL (menos cargado)
+   Principios: una sola fuente, una sola capa de tarjeta (sin cajas dentro de
+   cajas), titulos mas pequenos, botones en fila y acciones siempre a mano.
+   Solo aplica en pantallas de 900px o menos.
+   ========================================================================== */
+@media (max-width: 900px) {
+  :root {
+    --m-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --m-bg: #f4f6fa;
+    --m-surface: #ffffff;
+    --m-border: #e3e8ef;
+    --m-ink: #1f2937;
+    --m-muted: #6b7280;
+    --m-primary: #2563eb;
+    --m-primary-soft: #eaf1ff;
+    --m-radius: 14px;
+    --m-radius-sm: 10px;
+  }
+
+  /* ---------- Tipografia unica ---------- */
+  .desktop-shell,
+  .desktop-shell button,
+  .desktop-shell input,
+  .desktop-shell select,
+  .desktop-shell textarea,
+  .desktop-shell h1,
+  .desktop-shell h2,
+  .desktop-shell h3,
+  .desktop-shell h4,
+  .desktop-shell label,
+  .desktop-shell strong,
+  .desktop-shell span,
+  .article-lookup-dialog,
+  .article-lookup-dialog * {
+    font-family: var(--m-font);
+  }
+
+  .desktop-shell {
+    background: var(--m-bg);
+    color: var(--m-ink);
+  }
+
+  .desktop-shell .desktop-workspace {
+    background: var(--m-bg);
+    padding: 12px 12px 24px;
+  }
+
+  /* La ruta (Archivos > Clientes) repite el titulo: se oculta en celular. */
+  .desktop-shell .modern-breadcrumb {
+    display: none;
+  }
+
+  .desktop-shell .modern-page {
+    gap: 12px;
+  }
+
+  .desktop-shell .modern-page-header {
+    gap: 10px;
+  }
+
+  .desktop-shell .modern-page h1,
+  .desktop-shell .modern-page-header h1 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .desktop-shell .modern-page-header p,
+  .desktop-shell .modern-card-head p {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--m-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .desktop-shell .modern-card h2,
+  .desktop-shell .modern-card h3,
+  .desktop-shell .modern-card-head h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  /* ---------- Una sola capa de tarjeta ---------- */
+  .desktop-shell .modern-card {
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius);
+    background: var(--m-surface);
+    box-shadow: none;
+    padding: 14px;
+  }
+
+  .desktop-shell .modern-card .modern-card,
+  .desktop-shell .modern-card .modern-search-wrap,
+  .desktop-shell .modern-search-wrap {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  /* Ventanas tipo planilla: el marco desaparece y queda solo el contenido. */
+  .desktop-shell .transfer-register-shell {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .desktop-shell .transfer-register-form,
+  .desktop-shell .adjustment-form {
+    padding: 0;
+    gap: 12px;
+  }
+
+  /* La barra azul con el nombre de la ventana pasa a ser el titulo de la pagina. */
+  .desktop-shell .adjustment-titlebar {
+    min-height: 0;
+    margin: 0 0 4px;
+    padding: 2px 2px 0;
+    border: 0;
+    background: none;
+    color: var(--m-ink);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-shadow: none;
+  }
+
+  /* Paneles de campos: tarjeta blanca simple (sin degradado). */
+  .desktop-shell .adjustment-header-panel,
+  .desktop-shell .transfer-header-panel,
+  .desktop-shell .cash-register-header-panel,
+  .desktop-shell .facturacion-header-panel,
+  .desktop-shell .facturacion-summary-panel,
+  .desktop-shell .clients-grid,
+  .desktop-shell .workers-grid {
+    padding: 14px;
+    gap: 12px;
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius);
+    background: var(--m-surface);
+    box-shadow: none;
+  }
+
+  .desktop-shell .adjustment-lines-panel,
+  .desktop-shell .transfer-lines-panel,
+  .desktop-shell .facturacion-lines-panel {
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius);
+    background: var(--m-surface);
+    box-shadow: none;
+  }
+
+  /* ---------- Campos ---------- */
+  .desktop-shell .adjustment-field,
+  .desktop-shell .transfer-field,
+  .desktop-shell .field > span,
+  .desktop-shell .facturacion-field-label,
+  .desktop-shell .facturacion-summary-label,
+  .desktop-shell .form-grid label {
+    color: #4b5563;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .desktop-shell input:not([type="checkbox"]):not([type="radio"]),
+  .desktop-shell select,
+  .desktop-shell textarea {
+    border: 1px solid #d5dce6;
+    border-radius: var(--m-radius-sm);
+    box-shadow: none;
+    font-weight: 500;
+  }
+
+  .desktop-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+  .desktop-shell select:focus,
+  .desktop-shell textarea:focus {
+    border-color: var(--m-primary);
+    outline: 3px solid rgba(37, 99, 235, 0.15);
+    outline-offset: 0;
+  }
+
+  /* Campos de solo lectura: se ven como dato, no como caja para escribir. */
+  .desktop-shell .facturacion-header-panel input[readonly],
+  .desktop-shell .adjustment-header-panel input[readonly],
+  .desktop-shell .transfer-header-panel input[readonly] {
+    border-color: transparent;
+    background: #f3f5f9;
+  }
+
+  /* ---------- Barras de comando (Crear / Buscar / Guardar / Salir) ---------- */
+  /* Siempre visibles bajo la cabecera, en una sola fila. */
+  .desktop-shell .transfer-command-bar {
+    position: sticky;
+    top: var(--mobile-header-h);
+    z-index: 30;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -12px;
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--m-border);
+    border-radius: 0;
+    background: rgba(244, 246, 250, 0.96);
+    box-shadow: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .desktop-shell .transfer-command-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Las letras de atajo de teclado (+, B, G, S) no sirven en pantalla tactil. */
+  .desktop-shell .transfer-command-icon {
+    display: none;
+  }
+
+  .desktop-shell .transfer-command-button {
+    flex: 1 0 auto;
+    justify-content: center;
+    min-width: 72px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--m-border);
+    border-radius: 999px;
+    background: var(--m-surface);
+    color: var(--m-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .desktop-shell .transfer-command-button.transfer-command-primary {
+    border-color: var(--m-primary);
+    background: var(--m-primary);
+    color: #ffffff;
+  }
+
+  .desktop-shell .transfer-command-button:disabled {
+    opacity: 0.45;
+  }
+
+  /* ---------- Botones genericos ---------- */
+  .desktop-shell .desktop-workspace .button {
+    min-height: 44px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  /* Grupos de acciones en fila en vez de apilados. */
+  .desktop-shell .search-actions,
+  .desktop-shell .pagination-actions,
+  .desktop-shell .modern-search-wrap .search-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .desktop-shell .search-actions .button,
+  .desktop-shell .pagination-actions .button {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .desktop-shell .pagination {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .desktop-shell .pagination-summary {
+    font-size: 0.8rem;
+    color: var(--m-muted);
+  }
+
+  .desktop-shell .clients-history-actions,
+  .desktop-shell .workers-history-actions,
+  .desktop-shell .cash-register-history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .desktop-shell .clients-history-actions .field,
+  .desktop-shell .workers-history-actions .field,
+  .desktop-shell .cash-register-history-actions .field {
+    flex: 1 1 100%;
+  }
+
+  .desktop-shell .clients-history-actions .button,
+  .desktop-shell .workers-history-actions .button,
+  .desktop-shell .cash-register-history-actions .button {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  /* ---------- Filtros de Existencia: dos columnas ---------- */
+  .desktop-shell .inventory-existence-search-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .desktop-shell .inventory-existence-search-grid > :first-child,
+  .desktop-shell .inventory-existence-search-grid > .search-actions {
+    grid-column: 1 / -1;
+  }
+
+  /* ---------- Estados vacios: discretos ---------- */
+  .desktop-shell .empty-state {
+    padding: 20px 16px;
+    border: 1px dashed #d5dce6;
+    border-radius: var(--m-radius-sm);
+    background: #fafbfd;
+    box-shadow: none;
+  }
+
+  .desktop-shell .empty-state h3 {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .desktop-shell .empty-state p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--m-muted);
+  }
+
+  /* ---------- Panel principal: indicadores 2x2 compactos ---------- */
+  .desktop-shell .modern-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .desktop-shell .modern-stat-card {
+    min-height: 0;
+    padding: 14px;
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius);
+    background: var(--m-surface);
+    box-shadow: none;
+  }
+
+  .desktop-shell .modern-stat-card::after,
+  .desktop-shell .modern-stat-card::before,
+  .desktop-shell .modern-stat-icon {
+    display: none;
+  }
+
+  .desktop-shell .modern-stat-copy {
+    gap: 4px;
+  }
+
+  .desktop-shell .modern-stat-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--m-muted);
+  }
+
+  .desktop-shell .modern-stat-value {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  .desktop-shell .modern-stat-meta {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: var(--m-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .desktop-shell .modern-stat-badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+  }
+
+  .desktop-shell .modern-chart-bars {
+    min-height: 120px;
+    gap: 8px;
+  }
+
+  .desktop-shell .modern-chart-placeholder {
+    min-height: 0;
+    padding-top: 8px;
+  }
+
+  .desktop-shell .modern-page-actions .button {
+    min-height: 44px;
+  }
+
+  /* ---------- Articulo ---------- */
+  .desktop-shell .article-commandbar {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .desktop-shell .article-commandbar-copy p {
+    font-size: 0.85rem;
+    color: var(--m-muted);
+  }
+
+  .desktop-shell .article-commandbar-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .desktop-shell .article-commandbar-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .desktop-shell .article-command-button {
+    flex: 1 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--m-border);
+    border-radius: 999px;
+    background: var(--m-surface);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .desktop-shell .article-command-button-primary {
+    border-color: var(--m-primary);
+    background: var(--m-primary);
+    color: #ffffff;
+  }
+
+  /* Pestanas (General / Tallas / Precios / Costos) en una fila deslizable. */
+  .desktop-shell .article-editor-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .desktop-shell .article-editor-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .desktop-shell .article-editor-tab {
+    flex: 0 0 auto !important;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--m-border);
+    border-radius: 999px;
+    background: var(--m-surface);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .desktop-shell .article-editor-tab-active {
+    border-color: var(--m-primary);
+    background: var(--m-primary-soft);
+    color: var(--m-primary);
+  }
+
+  .desktop-shell .article-editor-shell,
+  .desktop-shell .article-editor-panel {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .desktop-shell .section-title {
+    font-size: 0.95rem;
+  }
+
+  .desktop-shell .section-title p,
+  .desktop-shell .section-title span {
+    font-size: 0.8rem;
+    color: var(--m-muted);
+  }
+
+  /* ---------- Facturacion ---------- */
+  .desktop-shell .facturacion-titlebar {
+    padding: 2px 2px 4px;
+    font-size: 1.375rem;
+  }
+
+  .desktop-shell .facturacion-titlebar-hints span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--m-muted);
+  }
+
+  .desktop-shell .facturacion-field-row {
+    margin-bottom: 4px;
+  }
+
+  .desktop-shell .facturacion-lookup-button {
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius-sm);
+    background: var(--m-primary-soft);
+    color: var(--m-primary);
+  }
+
+  .desktop-shell .facturacion-actions-panel {
+    background: rgba(244, 246, 250, 0.97);
+  }
+
+  /* ---------- Cabecera ---------- */
+  .modern-topbar {
+    border-bottom: 1px solid var(--m-border);
+    box-shadow: none;
+  }
+
+  .modern-session-exit {
+    border-radius: 999px;
+  }
+
+  .modern-nav-toggle {
+    border-color: var(--m-border);
+  }
+}
+
+@media (max-width: 380px) {
+  .desktop-shell .modern-summary-grid {
+    gap: 8px;
+  }
+
+  .desktop-shell .modern-stat-card {
+    padding: 12px;
+  }
+
+  .desktop-shell .modern-stat-value {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Ajustes finos del rediseno movil ---------- */
+@media (max-width: 900px) {
+  /* Cada "panel" es la unica tarjeta; lo de adentro queda plano. */
+  .desktop-shell .clients-panel,
+  .desktop-shell .workers-panel,
+  .desktop-shell .taxes-panel,
+  .desktop-shell .compras-panel,
+  .desktop-shell .price-change-panel,
+  .desktop-shell .sucursal-data-panel,
+  .desktop-shell .exchange-rate-panel,
+  .desktop-shell .cash-register-detail-panel,
+  .desktop-shell .clients-history-panel,
+  .desktop-shell .workers-history-panel,
+  .desktop-shell .compras-history-panel,
+  .desktop-shell .cash-register-history-panel,
+  .desktop-shell .compras-lines-panel,
+  .desktop-shell .price-change-lines-panel {
+    padding: 14px;
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius);
+    background: var(--m-surface);
+    box-shadow: none;
+  }
+
+  .desktop-shell .clients-panel .clients-grid,
+  .desktop-shell .workers-panel .workers-grid,
+  .desktop-shell .clients-grid,
+  .desktop-shell .workers-grid {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .desktop-shell .clients-form,
+  .desktop-shell .clients-window > form {
+    padding: 0;
+    border: 0;
+    background: none;
+    gap: 12px;
+  }
+
+  .desktop-shell .clients-status-row {
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-radius-sm);
+  }
+
+  /* Las celdas de las grillas conservan su aspecto de planilla. */
+  .desktop-shell td input:not([type="checkbox"]):not([type="radio"]),
+  .desktop-shell td select {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    outline-offset: -2px;
+  }
+
+  .desktop-shell th {
+    white-space: nowrap;
+  }
+
+  .desktop-shell .adjustment-grid {
+    min-width: 620px;
+  }
+
+  /* Botones de Articulo: empiezan desde la izquierda (antes quedaban corridos). */
+  .desktop-shell .article-commandbar-actions {
+    justify-content: flex-start;
+  }
+
+  /* Barras de comando: que entren los 5 botones sin desplazar. */
+  .desktop-shell .transfer-command-button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 0.84rem;
+  }
+
+  /* Facturacion: titulo arriba, caja activa debajo. */
+  .desktop-shell .facturacion-titlebar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  /* Datos de cliente/vendedor de solo lectura: se muestran solo cuando tienen valor. */
+  .desktop-shell .facturacion-header-panel input[readonly][value=""] {
+    display: none;
+  }
+
+  .desktop-shell .facturacion-field-row {
+    row-gap: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* El marco de la ventana recortaba su contenido y hacia que la barra de
+     botones se pegara a el en vez de a la pantalla. */
+  .desktop-shell .transfer-register-shell {
+    overflow: visible;
+  }
+
+  /* Bandejas de devoluciones: titulo y boton apilados. */
+  .dev-return-pane-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+}
