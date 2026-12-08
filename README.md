@@ -42,11 +42,14 @@ Cualquier otro usuario o clave es rechazado.
 
 ## Publicar cambios en Netlify
 
-La carpeta ya está enlazada al sitio `ncboutique` (archivo `.netlify/`). Después de
-editar, desde esta carpeta:
+El sitio `ncboutique` de Netlify está conectado al repositorio
+https://github.com/Ian12-sgv/NCbutique: **cada `git push` a `main` se publica solo**
+en https://ncboutique.netlify.app (sin paso de compilación).
 
 ```bash
-netlify deploy --prod --dir .
+git add -A
+git commit -m "describe el cambio"
+git push
 ```
 
 Si se cambia `app.js`, `styles.css` u otro archivo, subir también el número `?v=...`
