@@ -1,0 +1,16 @@
+# Sitio estatico: se publica la carpeta tal cual, sin paso de compilacion.
+[build]
+  publish = "."
+
+# Los archivos llevan ?v=... en index.html, asi que se pueden guardar en cache;
+# index.html siempre se revisa para tomar la version nueva.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

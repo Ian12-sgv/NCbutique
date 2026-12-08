@@ -1,0 +1,683 @@
+/* ==========================================================================
+   NCBoutique - adaptacion a celulares y tablets.
+   Se carga DESPUES de styles.css. Todo vive dentro de media queries, asi que
+   en computadores (> 900px) el sistema se ve exactamente igual que antes.
+   ========================================================================== */
+
+/* El boton de menu (hamburguesa) no existe en escritorio. */
+.modern-nav-toggle,
+.modern-nav-backdrop {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Celular y tablet vertical
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  :root {
+    --mobile-header-h: 58px;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* iOS hace zoom al enfocar campos con letra < 16px: se evita. */
+  .desktop-shell input:not([type="checkbox"]):not([type="radio"]),
+  .desktop-shell select,
+  .desktop-shell textarea,
+  .login-shell input:not([type="checkbox"]):not([type="radio"]) {
+    font-size: 16px;
+  }
+
+  /* ---------------- Cabecera compacta ---------------- */
+  .modern-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    min-height: var(--mobile-header-h);
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 10px rgba(26, 53, 86, 0.08);
+  }
+
+  /* Los hijos de "main" (logo, boton, menu) pasan a ser hijos directos de la barra. */
+  .modern-topbar-main {
+    display: contents;
+  }
+
+  .modern-brand {
+    order: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .modern-brand-copy strong {
+    white-space: nowrap;
+  }
+
+  .modern-session-area {
+    order: 1;
+    margin-left: auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .modern-session-label {
+    max-width: 38vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+
+  .modern-session-exit {
+    min-height: 38px;
+    padding: 0 12px;
+  }
+
+  .modern-nav-toggle {
+    order: 2;
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(38, 73, 111, 0.16);
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .modern-nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: #1f3b5c;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .modern-topbar-nav-open .modern-nav-toggle {
+    background: rgba(43, 109, 201, 0.1);
+  }
+
+  .modern-topbar-nav-open .modern-nav-toggle span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .modern-topbar-nav-open .modern-nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .modern-topbar-nav-open .modern-nav-toggle span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* ---------------- Panel de menu (cajon) ---------------- */
+  .modern-nav {
+    display: none;
+  }
+
+  .modern-topbar-nav-open .modern-nav {
+    position: fixed;
+    top: var(--mobile-header-h);
+    left: 0;
+    right: 0;
+    z-index: 121;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 2px;
+    width: auto;
+    overflow-x: hidden;
+    max-height: calc(100dvh - var(--mobile-header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 10px 24px;
+    border-top: 1px solid rgba(38, 62, 92, 0.1);
+    background: #ffffff;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+  }
+
+  .modern-nav-backdrop {
+    position: fixed;
+    inset: var(--mobile-header-h) 0 0 0;
+    z-index: 119;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: rgba(15, 23, 42, 0.38);
+    box-shadow: none;
+  }
+
+  .modern-menu-item {
+    width: 100%;
+  }
+
+  .modern-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .modern-menu-button::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    opacity: 0.55;
+    transition: transform 0.18s ease;
+  }
+
+  .modern-menu-button[aria-expanded="true"]::after {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+
+  /* Desplegables como acordeon, dentro del cajon. */
+  .modern-dropdown,
+  .modern-dropdown-archivos,
+  .modern-dropdown-procesos {
+    position: static;
+    min-width: 0;
+    width: auto;
+    margin: 2px 0 8px 14px;
+    padding: 2px 0 2px 10px;
+    border: 0;
+    border-left: 2px solid rgba(43, 109, 201, 0.25);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .modern-mega-menu {
+    width: 100%;
+  }
+
+  .modern-archive-submenu,
+  .modern-process-submenu {
+    position: static !important;
+    top: auto !important;
+    left: auto;
+    min-width: 0;
+    margin: 2px 0 6px 12px;
+    padding: 2px 0 2px 10px;
+    border: 0;
+    border-left: 2px solid rgba(43, 109, 201, 0.18);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .modern-dropdown-link,
+  .modern-mega-head {
+    min-height: 44px;
+    font-size: 0.98rem;
+  }
+
+  .modern-dropdown-link-arrow {
+    transition: transform 0.18s ease;
+  }
+
+  .modern-dropdown-link[aria-expanded="true"] .modern-dropdown-link-arrow {
+    transform: rotate(90deg);
+  }
+
+  /* ---------------- Area de trabajo ---------------- */
+  .desktop-workspace {
+    padding: 10px;
+    overflow: visible;
+  }
+
+  .modern-workspace-shell {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .modern-page,
+  .transfer-register-page,
+  .adjustment-page {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modern-page > *,
+  .modern-workspace-shell > *,
+  .transfer-register-shell > *,
+  .transfer-register-form > *,
+  .modern-card > * {
+    min-width: 0;
+  }
+
+  .modern-page-header h1,
+  .modern-page h1 {
+    font-size: clamp(1.55rem, 7vw, 2.1rem);
+    line-height: 1.1;
+  }
+
+  .modern-breadcrumb {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .modern-card {
+    padding: 14px;
+  }
+
+  /* Botones comodos para el dedo. */
+  .desktop-workspace .button,
+  .desktop-workspace button.button {
+    min-height: 44px;
+  }
+
+  /* ---------------- Ventanas tipo "planilla" ---------------- */
+  .transfer-register-shell {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .transfer-command-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .transfer-command-button {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 0;
+    min-height: 44px;
+    justify-content: flex-start;
+  }
+
+  .adjustment-header-panel,
+  .transfer-header-panel,
+  .transfer-import-header,
+  .cash-register-header-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .adjustment-header-panel > *,
+  .transfer-header-panel > *,
+  .transfer-import-header > *,
+  .cash-register-header-panel > * {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+
+  .adjustment-field {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .adjustment-number-field input {
+    max-width: none;
+  }
+
+  .transfer-summary-row,
+  .adjustment-summary-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: stretch;
+  }
+
+  .transfer-summary-row > *,
+  .adjustment-summary-row > * {
+    min-width: 0;
+  }
+
+  /* Las grillas de lineas conservan sus columnas y se desplazan a lo ancho
+     dentro de su propio recuadro (no se corta nada). */
+  .adjustment-lines-panel,
+  .transfer-lines-panel,
+  .adjustment-grid-wrap,
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Cualquier otra tabla del sistema: su contenedor directo se desplaza. */
+  .desktop-workspace :has(> table),
+  .article-lookup-dialog :has(> table) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table {
+    min-width: 640px;
+  }
+
+  /* Importacion de catalogos (tallas, colores, marcas...). */
+  .catalog-import-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .catalog-import-layout > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* ---------------- Ventanas emergentes: pantalla completa ---------------- */
+  .article-lookup-overlay {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .article-lookup-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh;
+    max-height: 100dvh !important;
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    overflow-y: auto;
+    align-content: start;
+  }
+
+  .article-lookup-header {
+    position: sticky;
+    top: -14px;
+    z-index: 2;
+    margin: -14px -12px 0;
+    padding: 12px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(40, 70, 104, 0.1);
+  }
+
+  /* ---------------- Facturacion ---------------- */
+  /* En escritorio ocupa la ventana exacta; en celular la pagina se desplaza. */
+  .desktop-frame:has(.facturacion-page),
+  .desktop-frame:has(.price-change-page) {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .desktop-workspace:has(.facturacion-page),
+  .desktop-workspace:has(.price-change-page),
+  .desktop-workspace:has(.facturacion-page) .modern-workspace-shell,
+  .desktop-workspace:has(.price-change-page) .modern-workspace-shell {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .facturacion-page,
+  .facturacion-window,
+  .price-change-page,
+  .price-change-shell {
+    height: auto;
+    grid-template-rows: auto;
+    overflow: visible;
+  }
+
+  .facturacion-form {
+    height: auto;
+    overflow: visible;
+    gap: 10px;
+  }
+
+  .facturacion-titlebar {
+    gap: 4px;
+    padding: 8px 10px;
+    font-size: 1rem;
+  }
+
+  /* Los atajos F2 / F3 / Ctrl no aplican en el celular; se deja la caja activa. */
+  .facturacion-titlebar-hints span:not(:last-child) {
+    display: none;
+  }
+
+  .facturacion-field-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px !important;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .facturacion-field-label {
+    grid-column: 1 / -1;
+  }
+
+  .facturacion-code-input {
+    grid-column: 1;
+  }
+
+  .facturacion-lookup-button {
+    grid-column: 2;
+    min-height: 44px;
+  }
+
+  .facturacion-name-input,
+  .facturacion-side-input {
+    grid-column: 1 / -1 !important;
+  }
+
+  .facturacion-code-input,
+  .facturacion-name-input,
+  .facturacion-side-input {
+    min-height: 44px;
+  }
+
+  .facturacion-lines-panel {
+    min-height: 0;
+  }
+
+  .facturacion-grid-shell {
+    height: auto;
+    max-height: 58vh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .facturacion-grid-table {
+    min-width: 680px !important;
+  }
+
+  .facturacion-grid-table td input {
+    min-height: 40px;
+  }
+
+  .facturacion-summary-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 10px;
+  }
+
+  .facturacion-summary-total {
+    grid-column: 1 / -1;
+  }
+
+  .facturacion-summary-block input,
+  .facturacion-total-input,
+  .facturacion-usd-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .facturacion-usd-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .facturacion-window {
+    min-height: 0;
+  }
+
+  .facturacion-actions-panel {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0 -10px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(243, 246, 251, 0.97);
+    border-top: 1px solid rgba(38, 73, 111, 0.14);
+    box-shadow: 0 -8px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  /* Botones secundarios: una sola fila que se desliza con el dedo. */
+  .facturacion-actions-left {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .facturacion-actions-left::-webkit-scrollbar {
+    display: none;
+  }
+
+  .facturacion-actions-panel .facturacion-actions-left .button {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    min-height: 40px;
+    padding: 0 14px;
+    white-space: nowrap;
+    font-size: 0.86rem;
+  }
+
+  .facturacion-actions-panel .facturacion-preview-button {
+    flex: 0 0 auto;
+    height: auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px !important;
+    font-size: 1.05rem;
+  }
+
+  /* Forma de pago */
+  .facturacion-payment-dialog {
+    height: 100dvh !important;
+  }
+
+  .facturacion-payment-shell {
+    overflow: visible;
+    grid-template-rows: auto auto auto;
+  }
+
+  .facturacion-payment-topline {
+    flex-wrap: wrap;
+  }
+
+  .facturacion-payment-table-wrap {
+    height: auto;
+    overflow-x: auto;
+  }
+
+  .facturacion-payment-table {
+    min-width: 720px !important;
+  }
+
+  .facturacion-payment-bottom {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+
+  .facturacion-payment-summary {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px;
+  }
+
+  .facturacion-payment-summary-row,
+  .facturacion-payment-total-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 160px) !important;
+    grid-template-rows: auto !important;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .facturacion-payment-summary-row > *,
+  .facturacion-payment-total-row > * {
+    position: static !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    min-width: 0;
+  }
+
+  .facturacion-payment-summary-row input,
+  .facturacion-payment-total-row input {
+    min-height: 40px;
+  }
+
+  .facturacion-payment-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .facturacion-payment-actions .button {
+    flex: none !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 50px;
+  }
+
+  /* ---------------- Pie del sistema ---------------- */
+  .modern-system-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Celulares angostos
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .modern-session-label {
+    display: none;
+  }
+
+  .modern-topbar,
+  .desktop-workspace,
+  .modern-card {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .adjustment-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .facturacion-summary-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Pantalla de inicio de sesion en celular: sin el marco vacio de fondo. */
+@media (max-width: 640px) {
+  .login-shell {
+    align-items: start;
+  }
+}
